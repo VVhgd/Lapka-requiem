@@ -1,0 +1,175 @@
+<!-- Цей файл є головною сторінкою веб-сайту притулку для тварин "Лапа Надії".
+   Він демонструє структуру HTML-документа, використання семантичних тегів,
+   підключення зовнішніх ресурсів та базову організацію контенту. -->
+
+<!DOCTYPE html>
+<!-- DOCTYPE оголошує тип документа як HTML5 -->
+<html lang="uk">
+<!-- Атрибут lang вказує мову документа для пошукових систем та екранних читачів -->
+<head>
+  <!-- Head містить метадані, які не відображаються на сторінці -->
+  <meta charset="UTF-8" />
+  <!-- Мета-тег charset встановлює кодування символів -->
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Viewport мета-тег забезпечує правильне відображення на мобільних пристроях -->
+  <title>Лапа Надії</title>
+  <!-- Title відображається у вкладці браузера -->
+
+  <!-- Google Fonts - підключення зовнішніх шрифтів -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <!-- Preconnect прискорює завантаження шрифтів -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kurale&display=swap" rel="stylesheet" />
+
+  <!-- Підключення CSS файлу -->
+  <link rel="stylesheet" href="css/styles.css" />
+  <!-- Rel="stylesheet" вказує, що це таблиця стилів -->
+</head>
+<body>
+
+<header class="site-header">
+  <a href="index.html" class="logo-link"><img src="img/Logo.jpeg" alt="Лапа Надії" class="logo"></a>
+  
+  <button class="menu-toggle" id="menuToggle">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+  
+  <nav class="menu" id="navMenu">
+    <a href="index.html" data-uk="Головна" data-en="Home">Головна</a>
+    <a href="katalog.html" data-uk="Усиновити" data-en="Adopt">Усиновити</a>
+    <a href="favorites.html" data-uk="❤️" data-en="❤️" title="Улюблені">❤️</a>
+    <a href="donate.html" data-uk="💚" data-en="💚" title="Донат">💚</a>
+    <a href="help.html" data-uk="Допомогти" data-en="Help">Допомогти</a>
+    <a href="news.html" data-uk="Новини" data-en="News">Новини</a>
+    <a href="contacts.html" data-uk="Контакти" data-en="Contacts">Контакти</a>
+  </nav>
+  
+  <div class="header-buttons">
+    <a href="cart.html" class="cart-link" title="Кошик" data-uk="🛒" data-en="🛒">🛒</a>
+    <button id="langBtn" class="lang-btn">EN</button>
+    <audio id="bg-music" src="sound/bg music.mp3" autoplay muted loop></audio>
+    <button id="music-btn" aria-label="Музика">🔊</button>
+  </div>
+</header>
+
+<main>
+  <!-- Що нового -->
+  <section class="news-update">
+    <h1 data-uk="Що нового у притулку?" data-en="What's New at the Shelter?">Що нового у притулку?</h1>
+    <p data-uk="Притулок отримав нові вольєри та відвідав 12 нових тварин. Наші волонтери активно дбають про них щодня." data-en="The shelter received new enclosures and welcomed 12 new animals. Our volunteers care for them daily.">Притулок отримав нові вольєри та відвідав 12 нових тварин. Наші волонтери активно дбають про них щодня.</p>
+    <img src="img/Лапи.png" alt="Лапи" />
+  </section>
+
+  <!-- Тварини для усиновлення -->
+  <section class="adopt-now">
+    <h2 data-uk="Тварини для усиновлення" data-en="Animals for Adoption">Тварини для усиновлення</h2>
+    <div class="adopt-cards">
+      <div class="animal-card" data-animal-type="dog" data-animal-name="Бро">
+        <img src="img/dog1.jpg" alt="Собака Бро" />
+        <h3 data-uk="Бро" data-en="Bro">Бро</h3>
+        <p data-uk="4 роки, активний та доброзичливий" data-en="4 years old, active and friendly">4 роки, активний та доброзичливий</p>
+        <button class="adopt-btn" data-animal-type="dog" data-animal-name="Бро" data-uk="Усиновити" data-en="Adopt">Усиновити</button>
+      </div>
+      <div class="animal-card" data-animal-type="dog" data-animal-name="Лаки">
+        <img src="img/dog2.jpg" alt="Собака Лаки" />
+        <h3 data-uk="Лаки" data-en="Lucky">Лаки</h3>
+        <p data-uk="2 роки, енергійний грайлівець" data-en="2 years old, energetic and playful">2 роки, енергійний грайлівець</p>
+        <button class="adopt-btn" data-animal-type="dog" data-animal-name="Лаки" data-uk="Усиновити" data-en="Adopt">Усиновити</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Історії успіху -->
+  <section class="success-stories">
+    <h2 data-uk="Історії щасливих усиновлень" data-en="Happy Adoption Stories">Історії щасливих усиновлень</h2>
+    <div class="story-cards">
+      <div class="story-card">
+        <img src="img/dog2.jpg" alt="Собака Боббі" />
+        <p data-uk="Боббі тепер щасливий у новій родині." data-en="Bobby is now happy in his new family.">Боббі тепер щасливий у новій родині.</p>
+      </div>
+      <div class="story-card">
+        <img src="img/Cat2.webp" alt="Кіт Сніжок" />
+        <p data-uk="Сніжок насолоджується життям разом з дітьми." data-en="Snowball enjoys life with children.">Сніжок насолоджується життям разом з дітьми.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Як допомогти -->
+  <section class="help-us">
+    <h2 data-uk="Як допомогти" data-en="How to Help">Як допомогти</h2>
+    <div class="help-cards">
+      <div class="card">
+        <h3 data-uk="Волонтерство" data-en="Volunteering">Волонтерство</h3>
+        <p data-uk="Допомога в догляді за тваринами." data-en="Help care for animals.">Допомога в догляді за тваринами.</p>
+      </div>
+      <div class="card">
+        <h3 data-uk="Пожертви" data-en="Donations">Пожертви</h3>
+        <p data-uk="Фінансова підтримка притулку." data-en="Financial support for the shelter.">Фінансова підтримка притулку.</p>
+      </div>
+      <div class="card">
+        <h3 data-uk="Корм та речі" data-en="Food and Supplies">Корм та речі</h3>
+        <p data-uk="Передача корму, іграшок, ковдр." data-en="Donate food, toys, and blankets.">Передача корму, іграшок, ковдр.</p>
+      </div>
+    </div>
+  </section>
+    
+  <!-- FAQ -->
+  <section class="faq">
+    <h2 data-uk="Поширені запитання" data-en="FAQ">Поширені запитання</h2>
+    <div class="faq-item">
+      <h3 data-uk="Як усиновити тварину?" data-en="How to Adopt?">Як усиновити тварину?</h3>
+      <p data-uk="Заповніть форму на сайті, ми зв'яжемося з вами." data-en="Fill out the form, we'll contact you.">Заповніть форму на сайті, ми зв'яжемося з вами.</p>
+    </div>
+    <div class="faq-item">
+      <h3 data-uk="Чи можна відвідати притулок?" data-en="Can we visit the shelter?">Чи можна відвідати притулок?</h3>
+      <p data-uk="Так! Щомісяця проводимо дні відкритих дверей." data-en="Yes! We hold open house days monthly.">Так! Щомісяця проводимо дні відкритих дверей.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-main">
+    <div class="footer-brand">
+      <img src="img/Logo.jpeg" alt="Лапа Надії" />
+      <h3 data-uk="Лапа Надії" data-en="Paw of Hope">Лапа Надії</h3>
+      <p data-uk="Притулок для безпритульних тварин" data-en="Shelter for homeless animals">Притулок для безпритульних тварин</p>
+    </div>
+
+    <div class="footer-links">
+      <div class="footer-column">
+        <h4 data-uk="Навігація" data-en="Navigation">Навігація</h4>
+        <a href="index.html" data-uk="Головна" data-en="Home">Головна</a>
+        <a href="katalog.html" data-uk="Каталог" data-en="Catalog">Каталог</a>
+        <a href="help.html" data-uk="Допомогти" data-en="Help">Допомогти</a>
+        <a href="news.html" data-uk="Новини" data-en="News">Новини</a>
+      </div>
+      <div class="footer-column">
+        <h4 data-uk="Контакти" data-en="Contacts">Контакти</h4>
+        <p>+380 XX XXX XX XX</p>
+        <p>info@pawofhope.ua</p>
+        <p data-uk="м. Київ, вул. Прикладна 12" data-en="Kyiv, Prykladna St. 12">м. Київ, вул. Прикладна 12</p>
+      </div>
+      <div class="footer-column">
+        <h4 data-uk="Соціальні мережі" data-en="Social Media">Соціальні мережі</h4>
+        <a href="#">Facebook</a>
+        <a href="#">Instagram</a>
+        <a href="#">Telegram</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p data-uk="© 2026 Лапа Надії. Всі права захищені." data-en="© 2026 Paw of Hope. All rights reserved.">© 2026 Лапа Надії. Всі права захищені.</p>
+  </div>
+</footer>
+
+  <script src="js/cart.js"></script>
+  <script src="js/sounds.js"></script>
+  <script src="js/lang.js"></script>
+  <script src="js/favorites.js"></script>
+  <script src="js/menu.js"></script>
+  <script src="js/micro-interactions.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

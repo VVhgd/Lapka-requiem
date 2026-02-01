@@ -1,0 +1,175 @@
+<!-- Цей файл демонструє сторінку каталогу тварин для усиновлення.
+   Тут показано використання фільтрів, карток товарів та динамічного контенту. -->
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Лапа Надії</title>
+
+  <!-- Google Fonts - підключення додаткового шрифту Lobster для заголовків -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kurale&family=Lobster&display=swap" rel="stylesheet" />
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<header class="site-header">
+  <a href="index.html" class="logo-link"><img src="img/Logo.jpeg" alt="Лапа Надії" class="logo"></a>
+
+  <button class="menu-toggle" id="menuToggle">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <nav class="menu" id="navMenu">
+    <a href="index.html" data-uk="Головна" data-en="Home">Головна</a>
+    <a href="katalog.html" data-uk="Усиновити" data-en="Adopt">Усиновити</a>
+    <a href="favorites.html" data-uk="❤️" data-en="❤️" title="Улюблені">❤️</a>
+    <a href="donate.html" data-uk="💚" data-en="💚" title="Донат">💚</a>
+    <a href="help.html" data-uk="Допомогти" data-en="Help">Допомогти</a>
+    <a href="news.html" data-uk="Новини" data-en="News">Новини</a>
+    <a href="contacts.html" data-uk="Контакти" data-en="Contacts">Контакти</a>
+  </nav>
+
+  <div class="header-buttons">
+    <a href="cart.html" class="cart-link" title="Кошик" data-uk="🛒" data-en="🛒">🛒</a>
+    <button id="langBtn" class="lang-btn">EN</button>
+    <audio id="bg-music" src="sound/bg music.mp3" autoplay muted loop></audio>
+    <button id="music-btn" aria-label="Музика">🔊</button>
+  </div>
+</header>
+
+<main>
+    <section class="adopt-now">
+      <h2 data-uk="Тварини для усиновлення" data-en="Animals for Adoption">Тварини для усиновлення</h2>
+      <div class="filter-buttons">
+        <button class="filter-btn active" data-filter="all" data-uk="Усі" data-en="All">Усі</button>
+        <button class="filter-btn" data-filter="dog" data-uk="🐕 Собаки" data-en="🐕 Dogs">🐕 Собаки</button>
+        <button class="filter-btn" data-filter="cat" data-uk="🐱 Коти" data-en="🐱 Cats">🐱 Коти</button>
+      </div>
+      <div class="adopt-cards">
+        <div class="animal-card" data-animal-type="dog" data-animal-name="Бро">
+          <img src="img/dog1.jpg" alt="Собака Бро">
+          <h3 data-uk="Бро" data-en="Bro">Бро</h3>
+          <p data-uk="4 роки, активний та доброзичливий" data-en="4 years old, active and friendly">4 роки, активний та доброзичливий</p>
+          <button class="adopt-btn" data-animal-type="dog" data-animal-name="Бро" data-uk="Усиновити" data-en="Adopt">Усиновити</button>
+        </div>
+        <div class="animal-card" data-animal-type="dog" data-animal-name="Лаки">
+          <img src="img/dog2.jpg" alt="Собака Лаки">
+          <h3 data-uk="Лаки" data-en="Lucky">Лаки</h3>
+          <p data-uk="2 роки, дружній до дітей" data-en="2 years old, friendly with children">2 роки, дружній до дітей</p>
+          <button class="adopt-btn" data-animal-type="dog" data-animal-name="Лаки" data-uk="Усиновити" data-en="Adopt">Усиновити</button>
+        </div>
+        <div class="animal-card" data-animal-type="cat" data-animal-name="Сніжок">
+          <img src="img/cat1.jfif" alt="Кіт Сніжок">
+          <h3 data-uk="Сніжок" data-en="Snowball">Сніжок</h3>
+          <p data-uk="1 рік, лагідний і грайливий" data-en="1 year old, gentle and playful">1 рік, лагідний і грайливий</p>
+          <button class="adopt-btn" data-animal-type="cat" data-animal-name="Сніжок" data-uk="Усиновити" data-en="Adopt">Усиновити</button>
+        </div>
+        <div class="animal-card" data-animal-type="dog" data-animal-name="Рекс">
+          <img src="img/dog3.webp" alt="Собака Рекс">
+          <h3 data-uk="Рекс" data-en="Rex">Рекс</h3>
+          <p data-uk="3 роки, спокійний охоронець" data-en="3 years old, calm guardian">3 роки, спокійний охоронець</p>
+          <button class="adopt-btn" data-animal-type="dog" data-animal-name="Рекс" data-uk="Усиновити" data-en="Adopt">Усиновити</button>
+        </div>
+        <div class="animal-card" data-animal-type="dog" data-animal-name="Грета">
+          <img src="img/dog4.webp" alt="Собака Грета">
+          <h3 data-uk="Грета" data-en="Greta">Грета</h3>
+          <p data-uk="5 років, врівноважена та лагідна" data-en="5 years old, balanced and gentle">5 років, врівноважена та лагідна</p>
+          <button class="adopt-btn" data-animal-type="dog" data-animal-name="Грета" data-uk="Усиновити" data-en="Adopt">Усиновити</button>
+        </div>
+        <div class="animal-card" data-animal-type="cat" data-animal-name="Місяць">
+          <img src="img/Cat2.webp" alt="Кіт Місяць">
+          <h3 data-uk="Місяць" data-en="Moon">Місяць</h3>
+          <p data-uk="2 роки, полюбляє спати на колінах" data-en="2 years old, loves sleeping on laps">2 роки, полюбляє спати на колінах</p>
+          <button class="adopt-btn" data-animal-type="cat" data-animal-name="Місяць" data-uk="Усиновити" data-en="Adopt">Усиновити</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="success-stories">
+      <h2 data-uk="Історії щасливих усиновлень" data-en="Happy Adoption Stories">Історії щасливих усиновлень</h2>
+      <div class="story-cards">
+        <div class="story-card">
+          <img src="img/dog5.jpg" alt="Собака Боббі" />
+          <h4 data-uk="Боббі" data-en="Bobby">Боббі</h4>
+          <p data-uk="Боббі тепер щасливий у новій родині." data-en="Bobby is now happy in his new family.">Боббі тепер щасливий у новій родині.</p>
+        </div>
+        <div class="story-card">
+          <img src="img/cat3.jfif" alt="Кіт Сніжок" />
+          <h4 data-uk="Сніжок" data-en="Snowball">Сніжок</h4>
+          <p data-uk="Сніжок насолоджується життям разом з дітьми." data-en="Snowball enjoys life with children.">Сніжок насолоджується життям разом з дітьми.</p>
+        </div>
+        <div class="story-card">
+          <img src="img/cat4.jfif" alt="Кіт Барсик" />
+          <h4 data-uk="Барсик" data-en="Barsyk">Барсик</h4>
+          <p data-uk="Барсик знайшов теплий дім за тиждень." data-en="Barsyk found a warm home in a week.">Барсик знайшов теплий дім за тиждень.</p>
+        </div>
+        <div class="story-card">
+          <img src="img/dog6.jpg" alt="Собака Ральф" />
+          <h4 data-uk="Ральф" data-en="Ralph">Ральф</h4>
+          <p data-uk="Ральф рятує дітей у селі — став членом родини." data-en="Ralph protects children in the village - became a family member.">Ральф рятує дітей у селі — став членом родини.</p>
+        </div>
+      </div>
+    </section>
+</main>
+
+<footer class="footer" id="contacts">
+  <div class="footer-main">
+    <div class="footer-brand">
+      <img src="img/Logo.jpeg" alt="Лапа Надії" class="footer-logo" />
+      <h3 data-uk="Лапа Надії" data-en="Paw of Hope">Лапа Надії</h3>
+      <p data-uk="Притулок для безпритульних тварин" data-en="Shelter for homeless animals">Притулок для безпритульних тварин</p>
+    </div>
+
+    <div class="footer-links">
+      <div class="footer-column">
+        <h4 data-uk="Навігація" data-en="Navigation">Навігація</h4>
+        <a href="index.html" data-uk="Головна" data-en="Home">Головна</a>
+        <a href="katalog.html" data-uk="Каталог" data-en="Catalog">Каталог</a>
+        <a href="help.html" data-uk="Допомогти" data-en="Help">Допомогти</a>
+        <a href="news.html" data-uk="Новини" data-en="News">Новини</a>
+      </div>
+
+      <div class="footer-column">
+        <h4 data-uk="Контакти" data-en="Contacts">Контакти</h4>
+        <p>+380 XX XXX XX XX</p>
+        <p>info@pawofhope.ua</p>
+        <p data-uk="м. Київ, вул. Прикладна 12" data-en="Kyiv, Prykladna St. 12">м. Київ, вул. Прикладна 12</p>
+      </div>
+
+      <div class="footer-column">
+        <h4 data-uk="Соціальні мережі" data-en="Social Media">Соціальні мережі</h4>
+        <a href="#">Facebook</a>
+        <a href="#">Instagram</a>
+        <a href="#">Telegram</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p data-uk="© 2026 Лапа Надії. Всі права захищені." data-en="© 2026 Paw of Hope. All rights reserved.">© 2026 Лапа Надії. Всі права захищені.</p>
+    <div>
+      <a href="#" data-uk="Політика конфіденційності" data-en="Privacy Policy">Політика конфіденційності</a> •
+      <a href="#" data-uk="Умови використання" data-en="Terms of Use">Умови використання</a>
+    </div>
+  </div>
+</footer>
+
+  <script src="js/cart.js"></script>
+  <script src="js/lang.js"></script>
+  <script src="js/sounds.js"></script>
+  <script src="js/favorites.js"></script>
+  <script src="js/filter.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/menu.js"></script>
+  <script src="js/micro-interactions.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

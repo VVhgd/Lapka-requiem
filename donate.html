@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Підтримайте Притулок — Лапа Надії</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kurale&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    .donate-hero {
+      background: linear-gradient(135deg, rgba(76, 175, 80, 0.15) 0%, rgba(100, 200, 100, 0.08) 100%);
+      padding: 50px 20px;
+      margin-bottom: 40px;
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    .donate-hero h1 {
+      font-size: 2.5em;
+      color: #2e7d32;
+      margin: 0 0 15px 0;
+      font-family: 'Kurale', serif;
+    }
+
+    .donate-hero .subtitle {
+      font-size: 1.1em;
+      color: #555;
+      max-width: 500px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    .donation-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      margin: 40px 0;
+      max-width: 1100px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .donation-card {
+      background: white;
+      border-radius: 12px;
+      padding: 30px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      border-top: 4px solid #4CAF50;
+    }
+
+    .donation-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 24px rgba(76, 175, 80, 0.2);
+    }
+
+    .donation-card .emoji {
+      font-size: 3em;
+      margin-bottom: 15px;
+    }
+
+    .donation-card h3 {
+      font-size: 1.4em;
+      color: #333;
+      margin: 0 0 10px 0;
+    }
+
+    .donation-card .amount {
+      font-size: 2em;
+      color: #4CAF50;
+      font-weight: bold;
+      margin: 15px 0;
+    }
+
+    .donation-card .description {
+      color: #333;
+      font-size: 0.95em;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .donation-card .impact {
+      background: rgba(76, 175, 80, 0.1);
+      padding: 12px;
+      border-radius: 6px;
+      margin: 15px 0;
+      font-size: 0.9em;
+      color: #2e7d32;
+      font-weight: 600;
+    }
+
+    .donate-btn {
+      background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+      color: white;
+      padding: 12px 30px;
+      border: none;
+      border-radius: 6px;
+      font-size: 0.95em;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      width: 100%;
+    }
+
+    .donate-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(76, 175, 80, 0.3);
+    }
+
+    .why-donate {
+      background: white;
+      padding: 40px;
+      border-radius: 12px;
+      margin: 40px 0;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .why-donate h2 {
+      font-size: 1.8em;
+      color: #333;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    .why-items {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+    }
+
+    .why-item {
+      padding: 20px;
+      border-left: 4px solid #4CAF50;
+    }
+
+    .why-item h4 {
+      color: #2e7d32;
+      font-size: 1.1em;
+      margin: 0 0 10px 0;
+    }
+
+    .why-item p {
+      color: #333;
+      font-size: 0.95em;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    .custom-amount {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      text-align: center;
+      margin: 40px 0;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      max-width: 400px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .custom-amount h3 {
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    .custom-amount input {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #f0f0f0;
+      border-radius: 6px;
+      font-size: 1em;
+      margin-bottom: 15px;
+      transition: border-color 0.3s ease;
+    }
+
+    .custom-amount input:focus {
+      outline: none;
+      border-color: #4CAF50;
+    }
+
+    .custom-amount .donate-btn {
+      width: 100%;
+    }
+
+    .testimonials {
+      margin: 40px 0;
+    }
+
+    .testimonials h2 {
+      text-align: center;
+      font-size: 1.8em;
+      color: #333;
+      margin-bottom: 30px;
+    }
+
+    .testimonial {
+      background: white;
+      padding: 25px;
+      border-radius: 8px;
+      border-left: 4px solid #4CAF50;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .testimonial-quote {
+      color: #333;
+      font-style: italic;
+      font-size: 0.95em;
+      line-height: 1.6;
+      margin-bottom: 10px;
+    }
+
+    .testimonial-author {
+      color: #2e7d32;
+      font-weight: 600;
+      font-size: 0.9em;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-bottom: 20px;
+      color: #4CAF50;
+      text-decoration: none;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <a href="index.html" class="logo-link"><img src="img/Logo.jpeg" alt="Лапа Надії" class="logo"></a>
+  
+  <button class="menu-toggle" id="menuToggle">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+  
+  <nav class="menu" id="navMenu">
+    <a href="index.html" data-uk="Головна" data-en="Home">Головна</a>
+    <a href="katalog.html" data-uk="Усиновити" data-en="Adopt">Усиновити</a>
+    <a href="favorites.html" data-uk="❤️" data-en="❤️" title="Улюблені">❤️</a>
+    <a href="donate.html" data-uk="💚" data-en="💚" title="Донат">💚</a>
+    <a href="help.html" data-uk="Допомогти" data-en="Help">Допомогти</a>
+    <a href="news.html" data-uk="Новини" data-en="News">Новини</a>
+    <a href="contacts.html" data-uk="Контакти" data-en="Contacts">Контакти</a>
+  </nav>
+  
+  <div class="header-buttons">
+    <a href="cart.html" class="cart-link" title="Кошик" data-uk="🛒" data-en="🛒">🛒</a>
+    <button id="langBtn" class="lang-btn">EN</button>
+    <audio id="bg-music" src="sound/bg music.mp3" autoplay muted loop></audio>
+    <button id="music-btn" aria-label="Музика">🔊</button>
+  </div>
+</header>
+
+<main style="padding: 20px;">
+  <a href="index.html" class="back-link">← <span data-uk="На головну" data-en="Back to home">На головну</span></a>
+
+  <section class="donate-hero">
+    <h1 data-uk="💚 Підтримайте Притулок" data-en="💚 Support the Shelter">💚 Підтримайте Притулок</h1>
+    <p class="subtitle" data-uk="Кожна копійка допомагає врятованим тваринам знайти дім, де їх люблять" data-en="Every penny helps rescued animals find a loving home">Кожна копійка допомагає врятованим тваринам знайти дім, де їх люблять</p>
+  </section>
+
+  <section class="donation-options">
+    <div class="donation-card">
+      <div class="emoji">🐕</div>
+      <h3>Єдиноразово</h3>
+      <div class="amount">50 ₴</div>
+      <p class="description">Зробіть дарунок один раз</p>
+      <div class="impact" data-uk="= корм для 1 собаки на тиждень" data-en="= food for 1 dog for a week">= корм для 1 собаки на тиждень</div>
+      <button class="donate-btn" onclick="donate(50, 'once')" data-uk="Донат" data-en="Donate">Донат</button>
+    </div>
+
+    <div class="donation-card" style="border-top-color: #4CAF50; transform: scale(1.05);">
+      <div class="emoji">💝</div>
+      <h3 data-uk="Щомісячна" data-en="Monthly">Щомісячна</h3>
+      <div class="amount">100 ₴</div>
+      <p class="description" data-uk="Постійна підтримка на місяць" data-en="Ongoing monthly support">Постійна підтримка на місяць</p>
+      <div class="impact" data-uk="= медикаменти для кота" data-en="= medicine for a cat">= медикаменти для кота</div>
+      <button class="donate-btn" onclick="donate(100, 'monthly')" data-uk="Донат" data-en="Donate">Донат</button>
+    </div>
+
+    <div class="donation-card">
+      <div class="emoji">💎</div>
+      <h3 data-uk="Великий подарунок" data-en="Large Donation">Великий подарунок</h3>
+      <div class="amount">500 ₴</div>
+      <p class="description" data-uk="Допоможіть змінити життя багатьох" data-en="Help change many lives">Допоможіть змінити життя багатьох</p>
+      <div class="impact" data-uk="= перевірка здоров'я для 10 тварин" data-en="= health check for 10 animals">= перевірка здоров'я для 10 тварин</div>
+      <button class="donate-btn" onclick="donate(500, 'once')" data-uk="Донат" data-en="Donate">Донат</button>
+    </div>
+  </section>
+
+  <div class="custom-amount">
+    <h3 data-uk="🎯 Своя сума" data-en="🎯 Custom Amount">🎯 Своя сума</h3>
+    <input type="number" id="customAmount" placeholder="Введіть суму в ₴" min="10">
+    <button class="donate-btn" onclick="donateCustom()" data-uk="Пожертвувати" data-en="Donate">Пожертвувати</button>
+  </div>
+
+  <section class="why-donate">
+    <h2 data-uk="Чому це важливо?" data-en="Why does it matter?">Чому це важливо?</h2>
+    <div class="why-items">
+      <div class="why-item">
+        <h4 data-uk="🏥 Ветеринарна допомога" data-en="🏥 Veterinary Care">🏥 Ветеринарна допомога</h4>
+        <p data-uk="Щородення тварини потребують обстежень, щеплень та лікування" data-en="Animals need daily check-ups, vaccinations, and treatment">Щородення тварини потребують обстежень, щеплень та лікування</p>
+      </div>
+      <div class="why-item">
+        <h4 data-uk="🍖 Якісне харчування" data-en="🍖 Quality Food">🍖 Якісне харчування</h4>
+        <p data-uk="Здорове питання - основа здоров'я. Ми купуємо лише якісний корм" data-en="Healthy nutrition is the foundation of health. We only buy quality food">Здорове питання - основа здоров'я. Ми купуємо лише якісний корм</p>
+      </div>
+      <div class="why-item">
+        <h4 data-uk="🛏️ Комфортні умови" data-en="🛏️ Comfortable Housing">🛏️ Комфортні умови</h4>
+        <p data-uk="Утримання приміщень, наповнювачі, ліжка - все стоїть грошей" data-en="Facilities, litter, beds - everything costs money">Утримання приміщень, наповнювачі, ліжка - все стоїть грошей</p>
+      </div>
+      <div class="why-item">
+        <h4 data-uk="📚 Освітлення та соціалізація" data-en="📚 Education and Socialization">📚 Освітлення та соціалізація</h4>
+        <p data-uk="Тварини потребують навчання і спілкування, щоб знайти сім'ю" data-en="Animals need training and interaction to find families">Тварини потребують навчання і спілкування, щоб знайти сім'ю</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="testimonials">
+    <h2 data-uk="Нам вдалось завдяки вам" data-en="We succeeded thanks to you">Нам вдалось завдяки вам</h2>
+    
+    <div class="testimonial">
+      <p class="testimonial-quote" data-uk="«50 ₴ - і Боксер отримав необхідну операцію. Тепер він здоровий і чекає на свою сім'ю»" data-en="«50 hrn - and Boxer got the surgery he needed. Now he's healthy and waiting for his family»">«50 ₴ - і Боксер отримав необхідну операцію. Тепер він здоровий і чекає на свою сім'ю»</p>
+      <p class="testimonial-author">— Волонтерка Марія</p>
+    </div>
+
+    <div class="testimonial">
+      <p class="testimonial-quote" data-uk="«Щомісячні донати дозволяють нам утримувати 40+ котів в тепло та комфорті. Це справді змінює життя»" data-en="«Monthly donations let us keep 40+ cats warm and comfortable. It really changes lives»">«Щомісячні донати дозволяють нам утримувати 40+ котів в тепло та комфорті. Це справді змінює життя»</p>
+      <p class="testimonial-author">— Директор притулку Ірина</p>
+    </div>
+
+    <div class="testimonial">
+      <p class="testimonial-quote" data-uk="«Я пожертвував(-а) 500 ₴ - то були найкращі 500 гривень, які я витратив(-а)»" data-en="«I donated 500 hrn - they were the best 500 hryvnias I spent»">«Я пожертвував(-а) 500 ₴ - то були найкращі 500 гривень, які я витратив(-а)»</p>
+      <p class="testimonial-author">— Донатор Петро</p>
+    </div>
+  </section>
+
+  <footer class="footer" style="margin-top: 60px;">
+    <div class="footer-bottom">
+      <p data-uk="© 2026 Лапа Надії. Всі права захищені." data-en="© 2026 Paw of Hope. All rights reserved.">© 2026 Лапа Надії. Всі права захищені.</p>
+    </div>
+  </footer>
+</main>
+
+<script src="js/cart.js"></script>
+<script src="js/lang.js"></script>
+<script src="js/sounds.js"></script>
+<script src="js/favorites.js"></script>
+<script src="js/menu.js"></script>
+<script src="js/micro-interactions.js"></script>
+<script>
+function donate(amount, type) {
+  playSound('oplata');
+  const typeLabel = type === 'monthly' ? 'щомісячна' : 'одноразова';
+  alert(`Спасибі за ${typeLabel} пожертву ${amount} ₴! 💚\n\nЗ вами ми допоможемо ще більше тварин.`);
+  
+  // Зберегти дані про дарунок
+  const donation = {
+    amount: amount,
+    type: type,
+    timestamp: new Date().toISOString()
+  };
+  const donations = JSON.parse(localStorage.getItem('donations')) || [];
+  donations.push(donation);
+  localStorage.setItem('donations', JSON.stringify(donations));
+}
+
+function donateCustom() {
+  const amount = parseInt(document.getElementById('customAmount').value);
+  if (amount && amount >= 10) {
+    donate(amount, 'once');
+    document.getElementById('customAmount').value = '';
+  } else {
+    alert('Будь ласка, введіть суму від 10 ₴');
+  }
+}
+</script>
+</body>
+</html>

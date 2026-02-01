@@ -1,0 +1,291 @@
+/* CAROUSEL STYLES */
+.carousel {
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  height: 600px;
+  margin: 60px auto;
+  overflow: hidden;
+  border-radius: 24px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+@media (max-width: 1024px) {
+  .carousel {
+    height: 450px;
+    margin: 40px auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .carousel {
+    height: 350px;
+    margin: 30px auto;
+    border-radius: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .carousel {
+    height: 250px;
+    margin: 20px auto;
+    border-radius: 12px;
+  }
+}
+
+.carousel-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.carousel .item {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity 1s ease-in-out;
+}
+
+.carousel .item.active {
+  opacity: 1;
+  z-index: 1;
+}
+
+/* Simple white line arrows */
+.carousel .control {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  z-index: 10;
+  width: 60px;
+  height: 60px;
+  transition: opacity 0.3s ease;
+  opacity: 0.7;
+}
+
+.carousel .control:hover {
+  opacity: 1;
+}
+
+/* White arrow lines using pseudo-elements */
+.carousel .control::before,
+.carousel .control::after {
+  content: "";
+  position: absolute;
+  width: 3px;
+  height: 30px;
+  background-color: white;
+  border-radius: 2px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.carousel .control.left {
+  left: 30px;
+}
+
+.carousel .control.left::before {
+  top: 15px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-45deg);
+}
+
+.carousel .control.left::after {
+  bottom: 15px;
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.carousel .control.right {
+  right: 30px;
+}
+
+.carousel .control.right::before {
+  top: 15px;
+  right: 50%;
+  transform: translateX(50%) rotate(45deg);
+}
+
+.carousel .control.right::after {
+  bottom: 15px;
+  right: 50%;
+  transform: translateX(50%) rotate(-45deg);
+}
+
+/* Added carousel indicators */
+.carousel-indicators {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 12px;
+  z-index: 10;
+}
+
+.carousel-indicators .indicator {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.carousel-indicators .indicator:hover {
+  background-color: rgba(255, 255, 255, 0.8);
+  transform: scale(1.2);
+}
+
+.carousel-indicators .indicator.active {
+  background-color: white;
+  width: 32px;
+  border-radius: 6px;
+}
+
+/* BUSHES DECORATION */
+.bushes {
+  width: 100%;
+  height: 60px;
+  background-color: #5a8f7b;
+  border-radius: 50% 50% 0 0 / 30px 30px 0 0;
+  margin-top: -30px;
+  position: relative;
+  z-index: 5;
+}
+
+/* Responsive design for smaller screens */
+@media (max-width: 1024px) and (min-width: 769px) {
+  .carousel {
+    height: 400px;
+    margin: 40px auto;
+    border-radius: 20px;
+  }
+
+  .carousel .control {
+    width: 50px;
+    height: 50px;
+  }
+
+  .carousel .control::before,
+  .carousel .control::after {
+    width: 2.5px;
+    height: 25px;
+  }
+
+  .carousel .control.left {
+    left: 20px;
+  }
+
+  .carousel .control.right {
+    right: 20px;
+  }
+
+  .carousel-indicators {
+    bottom: 15px;
+    gap: 10px;
+  }
+
+  .carousel-indicators .indicator {
+    width: 11px;
+    height: 11px;
+  }
+
+  .carousel-indicators .indicator.active {
+    width: 28px;
+  }
+}
+
+@media (max-width: 768px) {
+  .carousel {
+    height: 350px;
+    margin: 30px 20px;
+    border-radius: 16px;
+  }
+
+  .carousel .control {
+    width: 40px;
+    height: 40px;
+  }
+
+  .carousel .control::before,
+  .carousel .control::after {
+    width: 2px;
+    height: 20px;
+  }
+
+  .carousel .control.left {
+    left: 15px;
+  }
+
+  .carousel .control.right {
+    right: 15px;
+  }
+
+  .carousel-indicators {
+    bottom: 15px;
+    gap: 8px;
+  }
+
+  .carousel-indicators .indicator {
+    width: 10px;
+    height: 10px;
+  }
+
+  .carousel-indicators .indicator.active {
+    width: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .carousel {
+    height: 250px;
+    margin: 20px 15px;
+    border-radius: 12px;
+  }
+
+  .carousel .control {
+    width: 35px;
+    height: 35px;
+    opacity: 0.8;
+  }
+
+  .carousel .control::before,
+  .carousel .control::after {
+    width: 2px;
+    height: 16px;
+  }
+
+  .carousel .control.left {
+    left: 10px;
+  }
+
+  .carousel .control.right {
+    right: 10px;
+  }
+
+  .carousel-indicators {
+    bottom: 12px;
+    gap: 6px;
+  }
+
+  .carousel-indicators .indicator {
+    width: 8px;
+    height: 8px;
+  }
+
+  .carousel-indicators .indicator.active {
+    width: 18px;
+  }
+
+  .bushes {
+    height: 40px;
+    margin-top: -20px;
+  }
+}

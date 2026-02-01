@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Мої Улюблені — Лапа Надії</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kurale&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    .favorites-header {
+      background: linear-gradient(135deg, rgba(255, 107, 107, 0.1) 0%, rgba(255, 182, 193, 0.05) 100%);
+      padding: 40px 20px;
+      margin-bottom: 30px;
+      border-left: 5px solid #ff6b6b;
+    }
+
+    .favorites-header h1 {
+      font-size: 2.2em;
+      color: #333;
+      margin: 0 0 10px 0;
+      font-family: 'Kurale', serif;
+    }
+
+    .favorites-header .subtitle {
+      color: #333;
+      font-size: 0.95em;
+      font-style: italic;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: #555;
+    }
+
+    .empty-state .emoji {
+      font-size: 4em;
+      margin-bottom: 20px;
+    }
+
+    .empty-state p {
+      font-size: 1.1em;
+      margin: 15px 0;
+    }
+
+    .empty-state .hint {
+      color: #666;
+      font-size: 0.9em;
+      margin-top: 20px;
+    }
+
+    .favorites-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 25px;
+      margin: 30px 0;
+    }
+
+    .favorite-card {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+    }
+
+    .favorite-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 16px rgba(255, 107, 107, 0.2);
+    }
+
+    .favorite-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .favorite-card-content {
+      padding: 18px;
+    }
+
+    .favorite-card h3 {
+      margin: 0 0 8px 0;
+      color: #333;
+      font-size: 1.3em;
+    }
+
+    .favorite-card .meta {
+      color: #333;
+      font-size: 0.9em;
+      margin-bottom: 12px;
+    }
+
+    .favorite-card .description {
+      color: #333;
+      font-size: 0.95em;
+      line-height: 1.5;
+      margin-bottom: 15px;
+    }
+
+    .favorite-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .favorite-actions button {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.9em;
+      transition: background-color 0.3s ease;
+    }
+
+    .adopt-btn-fav {
+      background-color: #ff6b6b;
+      color: white;
+    }
+
+    .adopt-btn-fav:hover {
+      background-color: #ff5252;
+    }
+
+    .remove-btn {
+      background-color: #f0f0f0;
+      color: #333;
+    }
+
+    .remove-btn:hover {
+      background-color: #e0e0e0;
+    }
+
+    .heart-icon {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-size: 1.5em;
+      background: white;
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-bottom: 20px;
+      color: #ff6b6b;
+      text-decoration: none;
+      font-size: 0.95em;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <a href="index.html" class="logo-link"><img src="img/Logo.jpeg" alt="Лапа Надії" class="logo"></a>
+  
+  <button class="menu-toggle" id="menuToggle">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+  
+  <nav class="menu" id="navMenu">
+    <a href="index.html" data-uk="Головна" data-en="Home">Головна</a>
+    <a href="katalog.html" data-uk="Усиновити" data-en="Adopt">Усиновити</a>
+    <a href="favorites.html" data-uk="❤️" data-en="❤️" title="Улюблені">❤️</a>
+    <a href="donate.html" data-uk="💚" data-en="💚" title="Донат">💚</a>
+    <a href="help.html" data-uk="Допомогти" data-en="Help">Допомогти</a>
+    <a href="news.html" data-uk="Новини" data-en="News">Новини</a>
+    <a href="contacts.html" data-uk="Контакти" data-en="Contacts">Контакти</a>
+  </nav>
+  
+  <div class="header-buttons">
+    <a href="cart.html" class="cart-link" title="Кошик" data-uk="🛒" data-en="🛒">🛒</a>
+    <button id="langBtn" class="lang-btn">EN</button>
+    <audio id="bg-music" src="sound/bg music.mp3" autoplay muted loop></audio>
+    <button id="music-btn" aria-label="Музика">🔊</button>
+  </div>
+</header>
+
+<main style="padding: 20px;">
+  <a href="katalog.html" class="back-link">← <span data-uk="Назад до каталогу" data-en="Back to catalog">Назад до каталогу</span></a>
+
+  <section class="favorites-header">
+    <h1 data-uk="❤️ Мої Улюблені Тварини" data-en="❤️ My Favorite Animals">❤️ Мої Улюблені Тварини</h1>
+    <p class="subtitle" data-uk="Тварини, які вас очаровують" data-en="Animals that enchant you">Тварини, які вас очаровують</p>
+  </section>
+
+  <div id="favoritesContainer">
+    <div class="empty-state">
+      <div class="emoji">🐾</div>
+      <p data-uk="Ви ще не додали жодну тварину в улюблені" data-en="You haven't added any animals to favorites yet">Ви ще не додали жодну тварину в улюблені</p>
+      <p class="hint" data-uk="Натисніть ❤️ на будь-якої тварині в каталозі, щоб додати її сюди" data-en="Click ❤️ on any animal in the catalog to add it here">Натисніть ❤️ на будь-якої тварині в каталозі, щоб додати її сюди</p>
+    </div>
+  </div>
+
+  <footer class="footer" style="margin-top: 60px;">
+    <div class="footer-bottom">
+      <p data-uk="© 2026 Лапа Надії. Всі права захищені." data-en="© 2026 Paw of Hope. All rights reserved.">© 2026 Лапа Надії. Всі права захищені.</p>
+    </div>
+  </footer>
+</main>
+
+<script src="js/cart.js"></script>
+<script src="script.js"></script>
+<script src="js/lang.js"></script>
+<script src="js/sounds.js"></script>
+<script src="js/favorites.js"></script>
+<script src="js/menu.js"></script>
+<script src="js/micro-interactions.js"></script>
+<script>
+// Завантажити улюблені тварини з localStorage
+function loadFavorites() {
+  const container = document.getElementById('favoritesContainer');
+  const favorites = JSON.parse(localStorage.getItem('favoritedAnimals')) || {};
+  const favoriteAnimals = Object.values(favorites);
+
+  if (favoriteAnimals.length === 0) {
+    container.innerHTML = `
+      <div class="empty-state">
+        <div class="emoji">🐾</div>
+        <p data-uk="Ви ще не додали жодну тварину в улюблені" data-en="You haven't added any animals to favorites yet">Ви ще не додали жодну тварину в улюблені</p>
+        <p class="hint" data-uk="Натисніть ❤️ на будь-якої тварині в каталозі, щоб додати її сюди" data-en="Click ❤️ on any animal in the catalog to add it here">Натисніть ❤️ на будь-якої тварині в каталозі, щоб додати її сюди</p>
+      </div>
+    `;
+    return;
+  }
+
+  const grid = document.createElement('div');
+  grid.className = 'favorites-grid';
+
+  favoriteAnimals.forEach((animal, idx) => {
+    const card = document.createElement('div');
+    card.className = 'favorite-card';
+    card.setAttribute('data-animal-name', animal.name);
+    card.setAttribute('data-animal-type', animal.type);
+    card.innerHTML = `
+      <div style="position: relative;">
+        <img src="${animal.image}" alt="${animal.name}">
+      </div>
+      <div class="favorite-card-content">
+        <h3>${animal.name}</h3>
+        <div class="meta">${animal.age} • ${animal.type === 'dog' ? '🐕' : '🐱'}</div>
+        <p class="description">${animal.description}</p>
+        <div class="favorite-actions">
+          <button class="adopt-btn-fav" data-animal-name="${animal.name}" data-animal-type="${animal.type}" data-uk="Усиновити" data-en="Adopt">Усиновити</button>
+          <button class="remove-btn" data-idx="${idx}" data-uk="✕" data-en="✕">✕</button>
+        </div>
+      </div>
+    `;
+    
+    // Додати активне серце на карточку
+    const heartBtn = document.createElement('button');
+    heartBtn.className = 'heart-btn active';
+    heartBtn.innerHTML = '<span class="heart-emoji">❤</span>';
+    heartBtn.title = 'Видалити з улюблених';
+    heartBtn.setAttribute('aria-pressed', 'true');
+    heartBtn.setAttribute('aria-label', 'Улюблені');
+    heartBtn.type = 'button';
+    heartBtn.dataset.idx = idx;
+    heartBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      removeFavorite(idx);
+    }, { capture: true });
+    card.querySelector('div[style*="position"]').appendChild(heartBtn);
+    
+    // Додати обробник видалення для кнопки X
+    const removeBtn = card.querySelector('.remove-btn');
+    removeBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      removeFavorite(idx);
+    });
+    
+    grid.appendChild(card);
+  });
+
+  container.innerHTML = '';
+  container.appendChild(grid);
+}
+
+function removeFavorite(index) {
+  const favorites = JSON.parse(localStorage.getItem('favoritedAnimals')) || {};
+  const keys = Object.keys(favorites);
+  if (keys[index]) {
+    delete favorites[keys[index]];
+    localStorage.setItem('favoritedAnimals', JSON.stringify(favorites));
+    loadFavorites();
+  }
+}
+
+function adoptAnimal(name, type) {
+  const msg = `🐾 Дякуємо за інтерес до ${name}! Будь ласка, заповніть форму усиновлення на сторінці "Заявка".`;
+  alert(msg);
+  window.location.href = 'apply.html';
+}
+
+// Завантажити при відкритті сторінки
+document.addEventListener('DOMContentLoaded', () => {
+  loadFavorites();
+  initFavoritesButton();
+});
+</script>
+</body>
+</html>

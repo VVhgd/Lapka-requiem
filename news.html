@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Новини | Лапа Надії</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://fonts.googleapis.com/css2?family=Kurale&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <a href="index.html" class="logo-link"><img src="img/Logo.jpeg" class="logo" alt="Лапа Надії"></a>
+  
+  <button class="menu-toggle" id="menuToggle">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+  
+  <nav class="menu" id="navMenu">
+    <a href="index.html" data-uk="Головна" data-en="Home">Головна</a>
+    <a href="katalog.html" data-uk="Усиновити" data-en="Adopt">Усиновити</a>
+    <a href="favorites.html" data-uk="❤️" data-en="❤️" title="Улюблені">❤️</a>
+    <a href="donate.html" data-uk="💚" data-en="💚" title="Донат">💚</a>
+    <a href="help.html" data-uk="Допомогти" data-en="Help">Допомогти</a>
+    <a href="news.html" data-uk="Новини" data-en="News">Новини</a>
+    <a href="contacts.html" data-uk="Контакти" data-en="Contacts">Контакти</a>
+  </nav>
+  
+  <div class="header-buttons">
+    <a href="cart.html" class="cart-link" title="Кошик" data-uk="🛒" data-en="🛒">🛒</a>
+    <button id="langBtn" class="lang-btn">EN</button>
+    <audio id="bg-music" src="sound/bg music.mp3" autoplay muted loop></audio>
+    <button id="music-btn" aria-label="Музика">🔊</button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero small-hero">
+  <div class="container hero-content">
+    <h1 data-uk="Новини притулку" data-en="Shelter News">Новини притулку</h1>
+    <p data-uk="Будьте в курсі всіх подій і нових тварин." data-en="Stay updated on all events and new animals.">
+      Будьте в курсі всіх подій і нових тварин.
+    </p>
+  </div>
+</section>
+
+<!-- NEWS CARDS -->
+<section class="section">
+  <div class="container">
+    <div class="cards">
+      <article class="card">
+        <img src="img/news1.jpg" alt="">
+        <h3 data-uk="Притулок отримав нових кошенят" data-en="Shelter received new kittens">
+          Притулок отримав нових кошенят
+        </h3>
+        <p data-uk="Ми раді повідомити, що сьогодні до нас прибули маленькі кошенята, які шукають свій дім."
+           data-en="We are happy to announce that today new kittens arrived, looking for a home.">
+          Ми раді повідомити, що сьогодні до нас прибули маленькі кошенята, які шукають свій дім.
+        </p>
+      </article>
+
+      <article class="card">
+        <img src="img/news2.jpg" alt="">
+        <h3 data-uk="Волонтери допомогли поїздкою в місто" data-en="Volunteers helped with a city trip">
+          Волонтери допомогли поїздкою в місто
+        </h3>
+        <p data-uk="Дякуємо всім волонтерам за допомогу у перевезенні тварин на огляд до ветеринара."
+           data-en="Thank you to all volunteers for helping transport animals to the vet.">
+          Дякуємо всім волонтерам за допомогу у перевезенні тварин на огляд до ветеринара.
+        </p>
+      </article>
+
+      <article class="card">
+        <img src="img/news3.jpg" alt="">
+        <h3 data-uk="Підготовка до весняного ярмарку" data-en="Preparing for the Spring Fair">
+          Підготовка до весняного ярмарку
+        </h3>
+        <p data-uk="Притулок готується до участі у весняному ярмарку, де ви зможете познайомитися з нашими тваринами."
+           data-en="The shelter is preparing for the Spring Fair, where you can meet our animals.">
+          Притулок готується до участі у весняному ярмарку, де ви зможете познайомитися з нашими тваринами.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <p data-uk="© 2026 Лапа Надії. Всі права захищені." data-en="© 2026 Paw of Hope. All rights reserved.">© 2026 Лапа Надії. Всі права захищені.</p>
+  </div>
+  <script src="js/cart.js"></script>
+  <script src="js/lang.js"></script>
+  <script src="js/sounds.js"></script>
+  <script src="js/favorites.js"></script>
+  <script src="js/menu.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

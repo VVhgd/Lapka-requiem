@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Кошик — Лапа Надії</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a href="index.html" class="logo-link"><img src="img/Logo.jpeg" alt="Лапа Надії" class="logo"></a>
+    
+    <button class="menu-toggle" id="menuToggle">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    
+    <nav class="menu" id="navMenu">
+      <a href="index.html" data-uk="Головна" data-en="Home">Головна</a>
+      <a href="katalog.html" data-uk="Усиновити" data-en="Adopt">Усиновити</a>
+      <a href="favorites.html" data-uk="❤️" data-en="❤️" title="Улюблені">❤️</a>
+      <a href="donate.html" data-uk="💚" data-en="💚" title="Донат">💚</a>
+      <a href="help.html" data-uk="Допомогти" data-en="Help">Допомогти</a>
+      <a href="news.html" data-uk="Новини" data-en="News">Новини</a>
+      <a href="contacts.html" data-uk="Контакти" data-en="Contacts">Контакти</a>
+    </nav>
+    
+    <div class="header-buttons">
+      <a href="cart.html" class="cart-link" title="Кошик" data-uk="🛒" data-en="🛒">🛒</a>
+      <button id="langBtn" class="lang-btn">EN</button>
+      <audio id="bg-music" src="sound/bg music.mp3" autoplay muted loop></audio>
+      <button id="music-btn" aria-label="Музика">🔊</button>
+    </div>
+  </header>
+
+  <main class="cart-page">
+    <div class="cart-container">
+      <div class="cart-header">
+        <h1 data-uk="🛒 Кошик покупок" data-en="🛒 Shopping Cart">🛒 Кошик покупок</h1>
+        <p class="cart-subtitle" data-uk="Вибрано товарів:" data-en="Items selected:"><span class="cart-count">0</span></p>
+      </div>
+
+      <div class="cart-content">
+        <div class="cart-sidebar">
+          <div class="cart-summary">
+            <div class="summary-item">
+              <span data-uk="Усього товарів:" data-en="Total items:">Усього товарів:</span>
+              <strong class="summary-total-items">0</strong>
+            </div>
+            <div class="summary-item">
+              <span data-uk="Сума:" data-en="Total:">Сума:</span>
+              <strong class="summary-total-price">$0.00</strong>
+            </div>
+            <button class="btn-checkout" data-uk="Оформити замовлення" data-en="Checkout">Оформити замовлення</button>
+            <a href="katalog.html" class="btn-adopt-animals" data-uk="Усиновити тваринку" data-en="Adopt a Pet">🐾 Усиновити тваринку</a>
+          </div>
+        </div>
+
+        <div class="cart-items-section">
+          <div class="cart-items-list"></div>
+          <div class="empty-cart-message">
+            <div class="empty-icon">🛍️</div>
+            <p data-uk="Ваш кошик порожній" data-en="Your cart is empty">Ваш кошик порожній</p>
+            <p data-uk="Розгляньте товари знизу" data-en="Browse products below">Розгляньте товари знизу</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="products">
+      <div class="section-header">
+        <h2 data-uk="🎁 Рекомендовані товари" data-en="🎁 Recommended Products">🎁 Рекомендовані товари</h2>
+      </div>
+      
+      <div class="products-filters">
+        <input type="text" id="searchInput" placeholder="Пошук товарів..." data-placeholder-uk="Пошук товарів..." data-placeholder-en="Search products...">
+        <select id="categorySelect">
+          <option value="all" data-uk="Усі категорії" data-en="All Categories">Усі категорії</option>
+          <option value="🍖 корм" data-uk="🍖 Корм" data-en="🍖 Food">🍖 Корм</option>
+          <option value="🎾 іграшки" data-uk="🎾 Іграшки" data-en="🎾 Toys">🎾 Іграшки</option>
+          <option value="🛏️ лежаки" data-uk="🛏️ Лежаки" data-en="🛏️ Beds">🛏️ Лежаки</option>
+          <option value="📍 аксесуари" data-uk="📍 Аксесуари" data-en="📍 Accessories">📍 Аксесуари</option>
+          <option value="✨ гігієна" data-uk="✨ Гігієна" data-en="✨ Hygiene">✨ Гігієна</option>
+          <option value="🍽️ посуд" data-uk="🍽️ Посуд" data-en="🍽️ Dishes">🍽️ Посуд</option>
+          <option value="💊 добавки" data-uk="💊 Добавки" data-en="💊 Supplements">💊 Добавки</option>
+          <option value="🏠 укриття" data-uk="🏠 Укриття" data-en="🏠 Shelter">🏠 Укриття</option>
+        </select>
+        <select id="sortSelect">
+          <option value="default" data-uk="За замовчуванням" data-en="Default">За замовчуванням</option>
+          <option value="price-low" data-uk="Ціна: від дешевих" data-en="Price: Low to High">Ціна: від дешевих</option>
+          <option value="price-high" data-uk="Ціна: від дорогих" data-en="Price: High to Low">Ціна: від дорогих</option>
+          <option value="name" data-uk="По назві" data-en="By Name">По назві</option>
+        </select>
+      </div>
+
+      <div class="products-grid"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-bottom">
+      <p data-uk="© 2026 Лапа Надії. Всі права захищені." data-en="© 2026 Paw of Hope. All rights reserved.">© 2026 Лапа Надії. Всі права захищені.</p>
+    </div>
+  </footer>
+
+  <script src="js/cart.js"></script>
+  <script src="js/lang.js"></script>
+  <script src="js/sounds.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/menu.js"></script>
+  <script src="js/micro-interactions.js"></script>
+  <script src="js/favorites.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

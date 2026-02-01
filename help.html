@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Допомогти — Лапа Надії</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a href="index.html" class="logo-link"><img src="img/Logo.jpeg" alt="Лапа Надії" class="logo"></a>
+    
+    <button class="menu-toggle" id="menuToggle">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    
+    <nav class="menu" id="navMenu">
+      <a href="index.html" data-uk="Головна" data-en="Home">Головна</a>
+      <a href="katalog.html" data-uk="Усиновити" data-en="Adopt">Усиновити</a>
+      <a href="favorites.html" data-uk="❤️" data-en="❤️" title="Улюблені">❤️</a>
+      <a href="donate.html" data-uk="💚" data-en="💚" title="Донат">💚</a>
+      <a href="help.html" data-uk="Допомогти" data-en="Help">Допомогти</a>
+      <a href="news.html" data-uk="Новини" data-en="News">Новини</a>
+      <a href="contacts.html" data-uk="Контакти" data-en="Contacts">Контакти</a>
+    </nav>
+    
+    <div class="header-buttons">
+      <a href="cart.html" class="cart-link" title="Кошик" data-uk="🛒" data-en="🛒">🛒</a>
+      <button id="langBtn" class="lang-btn">EN</button>
+      <audio id="bg-music" src="sound/bg music.mp3" autoplay muted loop></audio>
+      <button id="music-btn" aria-label="Музика">🔊</button>
+    </div>
+  </header>
+  <main style="padding: 30px 20px; max-width: 1000px; margin: 0 auto;">
+    <!-- Hero Section -->
+    <section class="help-hero" style="background: linear-gradient(135deg, rgba(85, 122, 99, 0.1) 0%, rgba(76, 175, 80, 0.08) 100%); padding: 50px 30px; border-radius: 12px; margin-bottom: 40px; text-align: center;">
+      <h1 data-uk="Як допомогти нашому притулку" data-en="How to Help Our Shelter">Як допомогти нашому притулку</h1>
+      <p data-uk="Існує багато способів підтримати наше місію спасення тварин" data-en="There are many ways to support our animal rescue mission">Існує багато способів підтримати наше місію спасення тварин</p>
+    </section>
+
+    <!-- Ways to Help Grid -->
+    <section class="help-ways">
+      <h2 data-uk="Способи допомоги" data-en="Ways to Help">Способи допомоги</h2>
+      <div class="help-cards-grid">
+        <!-- Donate -->
+        <div class="help-card">
+          <div class="help-icon">💰</div>
+          <h3 data-uk="Фінансова пожертва" data-en="Financial Donation">Фінансова пожертва</h3>
+          <p data-uk="Ваші пожертви допомагають нам годувати, лікувати та навчати тварин" data-en="Your donations help us feed, treat, and educate animals">Ваші пожертви допомагають нам годувати, лікувати та навчати тварин</p>
+          <a href="donate.html" class="btn-primary" data-uk="Пожертвувати" data-en="Donate">Пожертвувати</a>
+        </div>
+
+        <!-- Volunteer -->
+        <div class="help-card">
+          <div class="help-icon">🤝</div>
+          <h3 data-uk="Волонтерство" data-en="Volunteering">Волонтерство</h3>
+          <p data-uk="Приєднайтеся до нашої команди і допомагайте в догляді за тваринами щодня" data-en="Join our team and help care for animals daily">Приєднайтеся до нашої команди і допомагайте в догляді за тваринами щодня</p>
+          <button class="btn-primary" onclick="alert('📧 Напишіть нам на info@pawofhope.ua для реєстрації волонтера')" data-uk="Стати волонтером" data-en="Become Volunteer">Стати волонтером</button>
+        </div>
+
+        <!-- Supplies -->
+        <div class="help-card">
+          <div class="help-icon">📦</div>
+          <h3 data-uk="Корм та речі" data-en="Food & Supplies">Корм та речі</h3>
+          <p data-uk="Передайте корм, іграшки, ковдри та інші потрібні речі для тварин" data-en="Donate food, toys, blankets and other supplies">Передайте корм, іграшки, ковдри та інші потрібні речі для тварин</p>
+          <button class="btn-primary" onclick="alert('📍 Адреса: м. Київ, вул. Прикладна 12')" data-uk="Деталі доставки" data-en="Delivery Info">Деталі доставки</button>
+        </div>
+
+        <!-- Adoption -->
+        <div class="help-card">
+          <div class="help-icon">🏠</div>
+          <h3 data-uk="Усиновлення" data-en="Adoption">Усиновлення</h3>
+          <p data-uk="Найкращий спосіб допомогти - дати тварині новий дім і новий шанс на щастя" data-en="The best way to help is to give an animal a new home">Найкращий спосіб допомогти - дати тварині новий дім і новий шанс на щастя</p>
+          <a href="katalog.html" class="btn-primary" data-uk="Знайти вихованця" data-en="Find a Pet">Знайти вихованця</a>
+        </div>
+
+        <!-- Sponsor -->
+        <div class="help-card">
+          <div class="help-icon">🌟</div>
+          <h3 data-uk="Спонсорство" data-en="Sponsorship">Спонсорство</h3>
+          <p data-uk="Оберіть улюбленця та допомагайте в його утриманні - отримуйте оновлення про його прогрес" data-en="Choose a favorite and help support them - get updates">Оберіть улюбленця та допомагайте в його утриманні - отримуйте оновлення про його прогрес</p>
+          <button class="btn-primary" onclick="alert('📧 info@pawofhope.ua - для деталей спонсорства')" data-uk="Дізнатись більше" data-en="Learn More">Дізнатись більше</button>
+        </div>
+
+        <!-- Social -->
+        <div class="help-card">
+          <div class="help-icon">📱</div>
+          <h3 data-uk="Поділитися в соцмережах" data-en="Share on Social">Поділитися в соцмережах</h3>
+          <p data-uk="Розповідайте друзям про наш притулок - це вільний і дуже важливий спосіб допомоги" data-en="Tell friends about our shelter - it's free and very important">Розповідайте друзям про наш притулок - це вільний і дуже важливий спосіб допомоги</p>
+          <button class="btn-primary" onclick="alert('💙 Дякуємо за поширення!')" data-uk="Поділитися" data-en="Share">Поділитися</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="help-faq" style="margin-top: 50px; padding: 30px; background: #f9f9f9; border-radius: 12px;">
+      <h2 data-uk="Поширені запитання" data-en="Frequently Asked Questions">Поширені запитання</h2>
+      <div class="faq-items">
+        <div class="faq-item" style="margin-bottom: 25px;">
+          <h3 data-uk="Чи отримуватиму я квитанцію про пожертву?" data-en="Will I receive a donation receipt?">Чи отримуватиму я квитанцію про пожертву?</h3>
+          <p data-uk="Так! Усі пожертви понад 100 грн супроводжуються офіційною квитанцією для податкових цілей." data-en="Yes! All donations over 100 UAH come with an official receipt for tax purposes.">Так! Усі пожертви понад 100 грн супроводжуються офіційною квитанцією для податкових цілей.</p>
+        </div>
+        <div class="faq-item" style="margin-bottom: 25px;">
+          <h3 data-uk="Скільки часу волонтер повинен працювати?" data-en="How many hours should a volunteer work?">Скільки часу волонтер повинен працювати?</h3>
+          <p data-uk="Гнучкий графік! Ви можете допомагати від 2-3 годин на тиждень до кожного дня - на вашу вибір." data-en="Flexible schedule! You can help 2-3 hours per week to every day - your choice.">Гнучкий графік! Ви можете допомагати від 2-3 годин на тиждень до кожного дня - на вашу вибір.</p>
+        </div>
+        <div class="faq-item" style="margin-bottom: 25px;">
+          <h3 data-uk="Якого віку повинен бути волонтер?" data-en="What age should a volunteer be?">Якого віку повинен бути волонтер?</h3>
+          <p data-uk="Ми приймаємо волонтерів від 12 років (з дозволу батьків) до будь-якого віку. Кожен може допомогти!" data-en="We accept volunteers from age 12 (with parent permission) to any age. Everyone can help!">Ми приймаємо волонтерів від 12 років (з дозволу батьків) до будь-якого віку. Кожен може допомогти!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact CTA -->
+    <section class="help-contact" style="margin-top: 50px; padding: 40px; background: linear-gradient(135deg, #557a63 0%, #3f5a4a 100%); border-radius: 12px; text-align: center; color: white;">
+      <h2 data-uk="Маєте запитання?" data-en="Have Questions?">Маєте запитання?</h2>
+      <p data-uk="Зв'яжіться з нами будь-коли - ми завжди раді відповісти" data-en="Contact us anytime - we're always happy to answer">Зв'яжіться з нами будь-коли - ми завжди раді відповісти</p>
+      <div style="margin-top: 20px; font-size: 1.1em;">
+        <p>📧 <strong>info@pawofhope.ua</strong></p>
+        <p>📞 <strong>+380 XX XXX XX XX</strong></p>
+        <p>📍 <strong data-uk="м. Київ, вул. Прикладна 12" data-en="Kyiv, Prykladna St. 12">м. Київ, вул. Прикладна 12</strong></p>
+      </div>
+      <a href="contacts.html" class="btn-primary" style="margin-top: 25px; display: inline-block; background: white; color: #557a63; text-decoration: none;" data-uk="Відвідати контакти" data-en="Visit Contacts">Відвідати контакти</a>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="footer-bottom"><p data-uk="© 2026 Лапа Надії. Всі права захищені." data-en="© 2026 Paw of Hope. All rights reserved.">© 2026 Лапа Надії. Всі права захищені.</p></div>
+  </footer>
+  <script src="js/cart.js"></script>
+  <script src="js/lang.js"></script>
+  <script src="js/sounds.js"></script>
+  <script src="js/favorites.js"></script>
+  <script src="js/menu.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
